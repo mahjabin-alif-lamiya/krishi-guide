@@ -1,9 +1,17 @@
-export default function Footer() {
+export default function Footer({ text }) {
   return (
-    <footer className="border-t border-border">
-      <p className="mx-auto max-w-5xl px-6 py-5 text-sm text-muted sm:px-10">
-        Hack the Vibe 2026 · World Problem Solver Track
-      </p>
+    <footer className="site-footer">
+      <div className="wrap footer-content">
+        <div>
+          <strong>{text.brand}</strong>
+          <p>{text.footer}</p>
+        </div>
+        <nav aria-label={text.footerNavigation} className="footer-links">
+          <a href="#services">{text.services}</a>
+          <a href="#about">{text.about}</a>
+        </nav>
+        <a className="footer-top" href="#top">{text.back} <span aria-hidden="true">↑</span></a>
+      </div>
     </footer>
   );
 }

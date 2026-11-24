@@ -1,19 +1,16 @@
 import "./globals.css";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import SiteShell from "../../frontend/components/layout/SiteShell";
 
 export const metadata = {
-  title: "Krishi Guide",
+  title: "কৃষি গাইড | Krishi Guide",
   description: "Crop, weather, and planning guidance for smallholder farmers in Bangladesh.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased">
-        <Navbar />
-        {children}
-        <Footer />
+    <html lang="bn" suppressHydrationWarning>
+      <body>
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );
