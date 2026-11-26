@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer({ text }) {
   return (
     <footer className="site-footer">
@@ -7,8 +9,8 @@ export default function Footer({ text }) {
           <p>{text.footer}</p>
         </div>
         <nav aria-label={text.footerNavigation} className="footer-links">
-          <a href="#services">{text.services}</a>
-          <a href="#about">{text.about}</a>
+          <Link href="/#services">{text.services}</Link>
+          <Link href="/#about">{text.about}</Link>
         </nav>
         <a className="footer-top" href="#top">{text.back} <span aria-hidden="true">↑</span></a>
       </div>

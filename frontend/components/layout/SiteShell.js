@@ -6,12 +6,39 @@ import Footer from "../../../src/components/Footer";
 import { copy } from "../../lib/uiCopy";
 
 export const SiteCopy = createContext(copy.bn);
+export const SiteAccount = createContext(null);
 
 const preferenceKey = "krishi-guide-preferences";
 
 export default function SiteShell({ children }) {
   const [language, setLanguage] = useState("bn");
   const [theme, setTheme] = useState("light");
+  const [account, setAccount] = useState(null);
+  const [accountStatus, setAccountStatus] = useState("loading");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadAccount() {
+      try {
+        const response = await fetch("/api/account", { signal: controller.signal });
+        if (!response.ok) throw new Error("Could not load account");
+        const data = await response.json();
+        setAccount(data.account);
+        setAccountStatus("ready");
+      } catch {
+        if (!controller.signal.aborted) setAccountStatus("unavailable");
+      }
+    }
+
+    loadAccount();
+    return () => controller.abort();
+  }, []);
+
+  function updateAccount(value) {
+    setAccount(value);
+    setAccountStatus("ready");
+  }
 
   useEffect(() => {
     const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
@@ -59,10 +86,15 @@ export default function SiteShell({ children }) {
         text={text}
         language={language}
         theme={theme}
-        onLanguageChange={() => updatePreferences(language === "bn" ? "en" : "bn", theme)}
+        signedIn={Boolean(account)}
+        onLanguageChange={(nextLanguage) => updatePreferences(nextLanguage, theme)}
         onThemeChange={() => updatePreferences(language, theme === "light" ? "dark" : "light")}
       />
-      <SiteCopy.Provider value={text}>{children}</SiteCopy.Provider>
+      <SiteCopy.Provider value={text}>
+        <SiteAccount.Provider value={{ account, accountStatus, updateAccount }}>
+          {children}
+        </SiteAccount.Provider>
+      </SiteCopy.Provider>
       <Footer text={text} />
     </div>
   );
