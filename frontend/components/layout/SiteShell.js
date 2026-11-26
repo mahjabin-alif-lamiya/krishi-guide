@@ -41,7 +41,6 @@ export default function SiteShell({ children }) {
   }
 
   useEffect(() => {
-    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
     let saved;
 
     try {
@@ -53,7 +52,7 @@ export default function SiteShell({ children }) {
     const initialLanguage = saved?.language === "en" ? "en" : "bn";
     const initialTheme = saved?.theme === "light" || saved?.theme === "dark"
       ? saved.theme
-      : systemTheme.matches ? "dark" : "light";
+      : "light";
 
     setLanguage(initialLanguage);
     setTheme(initialTheme);

@@ -11,6 +11,7 @@ export default function Navbar({ text, language, theme, signedIn, onLanguageChan
   const links = [
     ["/", text.home],
     ["/crops", text.cropsNav],
+    ["/farms", text.farms.title],
     ["/#about", text.aboutNav],
   ];
   const accountLabel = signedIn ? text.account.title : text.account.signIn;
