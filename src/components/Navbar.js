@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
+import PreferenceControls from "./PreferenceControls";
 
 export default function Navbar({ text, language, theme, signedIn, onLanguageChange, onThemeChange }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,14 +35,13 @@ export default function Navbar({ text, language, theme, signedIn, onLanguageChan
           </span>
         </Link>
         <div className="nav-controls">
-          <div className="language-control" role="group" aria-label={text.languageLabel}>
-            <button type="button" lang="bn" aria-label="বাংলা" aria-pressed={language === "bn"} onClick={() => onLanguageChange("bn")}>BN</button>
-            <button type="button" lang="en" aria-label="English" aria-pressed={language === "en"} onClick={() => onLanguageChange("en")}>EN</button>
-          </div>
-          <button className="control theme-control" type="button" onClick={onThemeChange}>
-            <span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span>
-            <span className="theme-label">{theme === "light" ? text.dark : text.light}</span>
-          </button>
+          <PreferenceControls
+            text={text}
+            language={language}
+            theme={theme}
+            onLanguageChange={onLanguageChange}
+            onThemeChange={onThemeChange}
+          />
           <Link className="nav-account nav-account-desktop" href="/account">
             {accountLabel}
           </Link>

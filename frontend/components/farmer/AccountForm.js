@@ -8,7 +8,8 @@ import { useContext, useState } from "react";
 import { SiteAccount, SiteCopy } from "../layout/SiteShell";
 
 export default function AccountForm({ googleEnabled, googleFailed }) {
-  const { account: text, farms } = useContext(SiteCopy);
+  const shell = useContext(SiteCopy);
+  const { account: text, farms, brand } = shell;
   const { account, accountStatus, updateAccount } = useContext(SiteAccount);
   const router = useRouter();
   const [mode, setMode] = useState("sign-in");
@@ -120,7 +121,10 @@ export default function AccountForm({ googleEnabled, googleFailed }) {
 
   return (
     <section className="account-panel">
-      <Link className="account-back" href="/"><span aria-hidden="true">←</span> {text.backHome}</Link>
+      <p className="account-brand">
+        <Image src="/images/kg-emblem.webp" alt="" width={40} height={40} unoptimized />
+        {brand}
+      </p>
       <h1>{registering ? text.register : text.welcome}</h1>
       <p className="account-intro">{text.intro}</p>
       <form onSubmit={submit} className="grid gap-3">
@@ -142,7 +146,8 @@ export default function AccountForm({ googleEnabled, googleFailed }) {
           {busy ? text.wait : registering ? text.register : text.signIn}
         </button>
       </form>
-      <button type="button" className="control google-account-button mt-4 w-full"
+      <div className="account-divider" aria-hidden="true">{text.or}</div>
+      <button type="button" className="control google-account-button"
         disabled={busy || !googleEnabled} onClick={signInWithGoogle}>
         <Image src="/images/google-g.png" alt="" width={200} height={204} unoptimized />
         {text.googleSignIn}

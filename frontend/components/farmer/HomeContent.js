@@ -45,6 +45,11 @@ export default function HomeContent() {
             <a className="button button-ghost" href="#how">{text.hero.secondary}</a>
           </div>
           <p className="hero-note">{text.hero.note}</p>
+          <ul className="hero-chips">
+            {text.hero.chips.map((chip) => (
+              <li key={chip}>{chip}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -116,10 +121,23 @@ export default function HomeContent() {
         </div>
       </section>
 
-      <section className="about-section" id="about">
-        <div className="wrap about-content">
-          <h2>{text.aboutTitle}</h2>
-          <p>{text.aboutBody}</p>
+      <section className="about-section" id="about" aria-labelledby="about-title">
+        <div className="wrap about-grid">
+          <div className="about-head">
+            <h2 id="about-title">{text.aboutTitle}</h2>
+            <p className="about-lead">{text.aboutIntro}</p>
+          </div>
+          <ul className="about-points">
+            {text.aboutPoints.map((point) => (
+              <li key={point.title}>
+                <span className="about-point-icon" aria-hidden="true"><Check size={18} strokeWidth={3} /></span>
+                <div>
+                  <h3>{point.title}</h3>
+                  <p>{point.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

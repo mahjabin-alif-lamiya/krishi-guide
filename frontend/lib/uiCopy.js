@@ -1,5 +1,18 @@
 export const copy = {
   bn: {
+    backHome: "হোমে ফিরুন",
+    aboutIntro: "কৃষি গাইড বাংলাদেশের কৃষকদের জন্য একটি সহজ অনলাইন সহযোগী। এখানে আপনি আপনার জমির তথ্য দিয়ে কোন ফসল ভালো হবে জানতে পারবেন, ছবি দিয়ে ফসল বা পাতার সমস্যা শনাক্ত করতে পারবেন, ধাপে ধাপে চাষের নিয়ম পড়তে পারবেন, আপনার এলাকার আবহাওয়া দেখতে পারবেন এবং প্রশ্ন করলে এআই সহকারী সহজ বাংলায় উত্তর দেবে।",
+    aboutPoints: [
+      { title: "সবকিছু এক জায়গায়", body: "ফসল বাছাই, চাষের পদ্ধতি, আবহাওয়া ও প্রশ্নের উত্তর—সবকিছু একটি ওয়েবসাইটেই পাবেন।" },
+      { title: "সহজ বাংলায় লেখা", body: "কঠিন কৃষি শব্দ এড়িয়ে সাধারণ ভাষায় লেখা, যাতে পড়ে সবাই বুঝতে পারেন।" },
+      { title: "মোবাইলে ও অফলাইনে", body: "সাধারণ মোবাইল ফোন ও কম ইন্টারনেটেও চলে। নেট না থাকলে সেভ করা তথ্য দেখা যায়।" },
+      { title: "সম্পূর্ণ বিনামূল্যে", body: "কোনো টাকা লাগবে না। চূড়ান্ত সিদ্ধান্ত সবসময় আপনার এবং আপনার স্থানীয় কৃষি কর্মকর্তার।" },
+    ],
+    footerExplore: "ঘুরে দেখুন",
+    footerServices: "সেবাসমূহ",
+    footerRights: "সর্বস্বত্ব সংরক্ষিত",
+    footerTagline: "বাংলাদেশের ছোট কৃষকদের জন্য সহজ, বিশ্বাসযোগ্য কৃষি সহায়তা।",
+
     navAdvisor: "ফসল পরামর্শ",
     navDetect: "ফসল শনাক্তকরণ",
     navGuide: "চাষের পদ্ধতি",
@@ -69,6 +82,7 @@ export const copy = {
       primary: "ফসলের পরামর্শ নিন",
       secondary: "কীভাবে কাজ করে",
       note: "পরামর্শ সহায়তা—চূড়ান্ত সিদ্ধান্ত সবসময় আপনার।",
+      chips: ["সহজ বাংলায়", "মোবাইলে চলে", "বিনামূল্যে", "অফলাইনেও"],
     },
     steps: {
       title: "কৃষি গাইড কীভাবে ব্যবহার করবেন",
@@ -94,6 +108,7 @@ export const copy = {
       title: "আমার অ্যাকাউন্ট", signIn: "লগইন", register: "অ্যাকাউন্ট খুলুন", signOut: "লগআউট",
       intro: "নিজের জমি ও চাষের তথ্য সেভ করতে অ্যাকাউন্ট ব্যবহার করুন।",
       name: "নাম", email: "ইমেইল", password: "পাসওয়ার্ড", wait: "অপেক্ষা করুন",
+      or: "অথবা",
       welcome: "আবার স্বাগতম", backHome: "হোমে ফিরুন", showPassword: "দেখুন", hidePassword: "লুকান",
       haveAccount: "অ্যাকাউন্ট আছে?", newAccount: "অ্যাকাউন্ট নেই?",
       googleSignIn: "Google দিয়ে লগইন করুন", googleFailed: "Google লগইন সম্পন্ন হয়নি। আবার চেষ্টা করুন বা ইমেইল দিয়ে লগইন করুন।",
@@ -131,7 +146,20 @@ export const copy = {
       more: "ক্যালেন্ডার খুঁজতে অঞ্চল ও মৌসুম জানা দরকার।",
     },
   },
+
   en: {
+    backHome: "Back to home",
+    aboutIntro: "Krishi Guide is a simple online companion for farmers in Bangladesh. Here you can share your land details to see which crops may suit you, use a photo to identify a crop or a leaf problem, read step-by-step cultivation methods, check the weather for your area, and ask the AI assistant questions that are answered in plain language.",
+    aboutPoints: [
+      { title: "Everything in one place", body: "Crop selection, cultivation steps, weather and answers to your questions—all on one website." },
+      { title: "Written in plain words", body: "Avoiding difficult farming terms, written in everyday language so anyone can follow along." },
+      { title: "Works on mobile, online or off", body: "Runs on an ordinary phone with a weak connection, and saved records stay visible without the internet." },
+      { title: "Completely free", body: "No payment is needed. The final decision is always yours and your local agricultural officer's." },
+    ],
+    footerExplore: "Explore",
+    footerServices: "Services",
+    footerRights: "All rights reserved",
+    footerTagline: "Simple, trustworthy farming support for smallholder farmers in Bangladesh.",
     navAdvisor: "Crop Advisor",
     navDetect: "Crop Detection",
     navGuide: "Cultivation Guide",
@@ -201,6 +229,7 @@ export const copy = {
       primary: "Get crop advice",
       secondary: "How it works",
       note: "Planning support—the final decision is always yours.",
+      chips: ["Plain language", "Works on mobile", "Free to use", "Works offline"],
     },
     steps: {
       title: "How to use Krishi Guide",
@@ -226,6 +255,7 @@ export const copy = {
       title: "My account", signIn: "Sign in", register: "Create an account", signOut: "Sign out",
       intro: "Use an account to save your own farm information.",
       name: "Name", email: "Email", password: "Password", wait: "Please wait",
+      or: "or",
       welcome: "Welcome back", backHome: "Back to home", showPassword: "Show", hidePassword: "Hide",
       haveAccount: "Already have an account?", newAccount: "New to Krishi Guide?",
       googleSignIn: "Continue with Google", googleFailed: "Google sign-in did not complete. Try again or sign in with email.",

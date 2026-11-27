@@ -1,7 +1,9 @@
 "use client";
 
 import { createContext, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Navbar from "../../../src/components/Navbar";
+import PageBar from "../../../src/components/PageBar";
 import Footer from "../../../src/components/Footer";
 import { copy } from "../../lib/uiCopy";
 
@@ -11,6 +13,7 @@ export const SiteAccount = createContext(null);
 const preferenceKey = "krishi-guide-preferences";
 
 export default function SiteShell({ children }) {
+  const pathname = usePathname();
   const [language, setLanguage] = useState("bn");
   const [theme, setTheme] = useState("light");
   const [account, setAccount] = useState(null);
@@ -77,18 +80,20 @@ export default function SiteShell({ children }) {
   }
 
   const text = copy[language];
+  const headerProps = {
+    text,
+    language,
+    theme,
+    onLanguageChange: (nextLanguage) => updatePreferences(nextLanguage, theme),
+    onThemeChange: () => updatePreferences(language, theme === "light" ? "dark" : "light"),
+  };
 
   return (
     <div className="site-shell" data-language={language}>
       <a className="skip-link" href="#main-content">{text.skip}</a>
-      <Navbar
-        text={text}
-        language={language}
-        theme={theme}
-        signedIn={Boolean(account)}
-        onLanguageChange={(nextLanguage) => updatePreferences(nextLanguage, theme)}
-        onThemeChange={() => updatePreferences(language, theme === "light" ? "dark" : "light")}
-      />
+      {pathname === "/"
+        ? <Navbar {...headerProps} signedIn={Boolean(account)} />
+        : <PageBar {...headerProps} />}
       <SiteCopy.Provider value={text}>
         <SiteAccount.Provider value={{ account, accountStatus, updateAccount }}>
           {children}
