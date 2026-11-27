@@ -480,7 +480,7 @@ export const copy = {
       intro: "Upload a photo to see whether the model predicts jute, maize or rice.",
       choose: "Choose a crop photo",
       dropPrompt: "Tap to select a photo or drag and drop here",
-      formats: "JPG, PNG or WebP, up to 5 MB.",
+      formats: "JPG, PNG or WebP, up to 4 MB.",
       supportedTitle: "Supported crops:",
       supportedCrops: ["Jute", "Maize", "Rice"],
       preview: "Selected crop photo",

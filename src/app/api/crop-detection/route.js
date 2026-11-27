@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
 import path from "node:path";
 import { imageTypes, maxImageBytes } from "../../../lib/cropDetectionUpload";
+import { callMlService } from "../../../lib/mlService";
 
 export const runtime = "nodejs";
 
@@ -16,6 +17,16 @@ function error(code, status) {
 }
 
 function predict(image, type) {
+  if (process.env.ML_SERVICE_URL) {
+    return callMlService("crop-detection", {
+      method: "POST",
+      headers: { "Content-Type": type },
+      body: image,
+    }).then((remote) => {
+      if (!remote?.data) throw new Error("ML service returned an invalid response");
+      return JSON.stringify(remote.data);
+    });
+  }
   const python = process.env.CROP_MODEL_PYTHON || (process.platform === "win32" ? "python" : "python3");
   return new Promise((resolve, reject) => {
     const child = execFile(python, ["-B", worker, type], {

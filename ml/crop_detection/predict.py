@@ -8,7 +8,7 @@ from PIL import Image, UnidentifiedImageError
 from preprocessing.prepare import decode
 from training.train import MAPPING, MODEL, features
 
-MAX_BYTES = 5 * 1024 * 1024
+MAX_BYTES = 4 * 1024 * 1024
 MAX_PIXELS = 20_000_000
 FORMATS = {"image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WEBP"}
 

@@ -3,6 +3,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { cropAdvisorInputs } from "../../../lib/cropAdvisorInputs";
 import { assessCropInputs } from "../../../lib/cropAdvisorSupport";
+import { callMlService } from "../../../lib/mlService";
 
 export const runtime = "nodejs";
 
@@ -46,13 +47,24 @@ export async function POST(request) {
 
   running += 1;
   try {
-    const python = process.env.CROP_MODEL_PYTHON || (process.platform === "win32" ? "python" : "python3");
-    const { stdout } = await run(python, ["-B", worker, JSON.stringify(values)], {
-      timeout: 20_000,
-      maxBuffer: 32 * 1024,
-      windowsHide: true,
+    const remote = await callMlService("crop-advisor", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(values),
     });
-    const prediction = JSON.parse(stdout);
+    let prediction;
+    if (remote) {
+      if (!remote.ok) throw new Error("ML service request failed");
+      prediction = remote.data;
+    } else {
+      const python = process.env.CROP_MODEL_PYTHON || (process.platform === "win32" ? "python" : "python3");
+      const { stdout } = await run(python, ["-B", worker, JSON.stringify(values)], {
+        timeout: 20_000,
+        maxBuffer: 32 * 1024,
+        windowsHide: true,
+      });
+      prediction = JSON.parse(stdout);
+    }
     if (typeof prediction?.crop !== "string" || !prediction.crop.trim()) {
       throw new Error("The model returned an invalid prediction");
     }
