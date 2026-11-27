@@ -3,39 +3,30 @@
 import Link from "next/link";
 import { useContext } from "react";
 import {
-  CalendarDays,
+  ArrowRight,
+  Bot,
+  BookOpen,
+  Camera,
+  Check,
   ChevronRight,
-  ClipboardList,
   CloudSun,
-  Languages,
-  Leaf,
+  Info,
   ListChecks,
-  MapPin,
   Search,
   Sprout,
-  WifiOff,
 } from "lucide-react";
 import { SiteCopy } from "../layout/SiteShell";
 
-const icons = {
-  sprout: Sprout,
-  leaf: Leaf,
-  clipboard: ClipboardList,
-  weather: CloudSun,
-  offline: WifiOff,
-  language: Languages,
-  map: MapPin,
-  search: Search,
-  calendar: CalendarDays,
-  tasks: ListChecks,
-};
+const showcases = [
+  { key: "advisor", href: "/crop-advisor", icon: Sprout, tint: "mint" },
+  { key: "detect", href: "/crop-detection", icon: Camera, tint: "sky" },
+  { key: "guide", href: "/cultivation-guide", icon: BookOpen, tint: "amber" },
+  { key: "assistant", href: "/assistant", icon: Bot, tint: "violet" },
+  { key: "weather", href: "/weather", icon: CloudSun, tint: "cyan" },
+];
 
-const tints = ["sky", "amber", "mint", "violet", "cyan", "rose"];
-
-function Icon({ name, ...props }) {
-  const Glyph = icons[name] ?? Sprout;
-  return <Glyph aria-hidden="true" {...props} />;
-}
+const stepIcons = [Search, Sprout, ListChecks, CloudSun];
+const stepTints = ["mint", "sky", "amber", "cyan"];
 
 export default function HomeContent() {
   const text = useContext(SiteCopy);
@@ -48,7 +39,7 @@ export default function HomeContent() {
           <h1 id="hero-title">{text.hero.title}</h1>
           <p className="hero-lead">{text.hero.intro}</p>
           <div className="hero-actions">
-            <Link className="button button-light" href="/crops">
+            <Link className="button button-light" href="/crop-advisor">
               {text.hero.primary} <ChevronRight aria-hidden="true" size={18} />
             </Link>
             <a className="button button-ghost" href="#how">{text.hero.secondary}</a>
@@ -57,22 +48,46 @@ export default function HomeContent() {
         </div>
       </section>
 
-      <section className="wrap services-section" id="services" aria-labelledby="features-title">
-        <div className="section-head">
-          <h2 id="features-title">{text.features.title}</h2>
-          <p>{text.features.subtitle}</p>
-        </div>
-        <div className="feature-grid">
-          {text.features.items.map((item, index) => (
-            <article className={`feature-card tint-${tints[index % tints.length]}`} key={item.title}>
-              <span className="feature-icon"><Icon name={item.icon} size={22} /></span>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-              <span className="feature-watermark"><Icon name={item.icon} size={96} /></span>
-            </article>
-          ))}
-        </div>
-      </section>
+      {showcases.map((item, index) => {
+        const copy = text.sections[item.key];
+        const Glyph = item.icon;
+        return (
+          <section
+            className={`showcase${index % 2 === 1 ? " showcase-flip" : ""}`}
+            id={item.key}
+            key={item.key}
+            aria-labelledby={`${item.key}-title`}
+          >
+            <div className="wrap showcase-grid">
+              <div className="showcase-copy">
+                <p className="showcase-kicker">{copy.kicker}</p>
+                <h2 id={`${item.key}-title`}>{copy.title}</h2>
+                <p className="showcase-body">{copy.body}</p>
+                <ul className="showcase-points">
+                  {copy.points.map((point) => (
+                    <li key={point}>
+                      <Check aria-hidden="true" size={18} strokeWidth={3} />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                {copy.note && (
+                  <p className="showcase-note">
+                    <Info aria-hidden="true" size={17} />
+                    {copy.note}
+                  </p>
+                )}
+                <Link className="primary-button" href={item.href}>
+                  {copy.action} <ArrowRight aria-hidden="true" size={18} />
+                </Link>
+              </div>
+              <div className={`showcase-visual tint-${item.tint}`} aria-hidden="true">
+                <Glyph size={110} strokeWidth={1.4} />
+              </div>
+            </div>
+          </section>
+        );
+      })}
 
       <section className="steps-section" id="how" aria-labelledby="steps-title">
         <div className="wrap">
@@ -81,37 +96,25 @@ export default function HomeContent() {
             <p>{text.steps.subtitle}</p>
           </div>
           <ol className="steps-grid">
-            {text.steps.items.map((item, index) => (
-              <li className="step-card" key={item.title}>
-                <p className="step-badge">
-                  <span className="step-number" aria-hidden="true">{index + 1}</span>
-                  {text.steps.stepLabel}
-                </p>
-                <span className={`step-icon tint-${tints[index % tints.length]}`}>
-                  <Icon name={item.icon} size={24} />
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-                {index < text.steps.items.length - 1 && (
-                  <ChevronRight className="step-arrow" aria-hidden="true" size={20} />
-                )}
-              </li>
-            ))}
+            {text.steps.items.map((item, index) => {
+              const StepIcon = stepIcons[index] ?? ListChecks;
+              return (
+                <li className="step-card" key={item.label}>
+                  <p className="step-badge">{item.label}</p>
+                  <span className={`step-icon tint-${stepTints[index] ?? "mint"}`}>
+                    <StepIcon aria-hidden="true" size={24} />
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                  {index < text.steps.items.length - 1 && (
+                    <ChevronRight className="step-arrow" aria-hidden="true" size={20} />
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </div>
       </section>
-
-      <div className="wrap">
-        <section className="cta-band" aria-labelledby="cta-title">
-          <div>
-            <h2 id="cta-title">{text.cta.title}</h2>
-            <p>{text.cta.body}</p>
-          </div>
-          <Link className="button button-lime" href="/crops">
-            {text.cta.action} <ChevronRight aria-hidden="true" size={18} />
-          </Link>
-        </section>
-      </div>
 
       <section className="about-section" id="about">
         <div className="wrap about-content">

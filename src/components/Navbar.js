@@ -1,37 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 export default function Navbar({ text, language, theme, signedIn, onLanguageChange, onThemeChange }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [hash, setHash] = useState("");
   const pathname = usePathname();
   const menuButton = useRef(null);
   const links = [
     ["/", text.home],
-    ["/crops", text.cropsNav],
-    ["/farms", text.farms.title],
-    ["/#about", text.aboutNav],
+    [null, text.cropAdvisorNav],
+    [null, text.cropDetectionNav],
+    ["/crops", text.cultivationGuideNav],
+    [null, text.aiAssistantNav],
   ];
-  const accountLabel = signedIn ? text.account.title : text.account.signIn;
-
-  useEffect(() => {
-    function readHash() { setHash(window.location.hash); }
-    readHash();
-    window.addEventListener("hashchange", readHash);
-    window.addEventListener("popstate", readHash);
-    return () => {
-      window.removeEventListener("hashchange", readHash);
-      window.removeEventListener("popstate", readHash);
-    };
-  }, [pathname]);
-
-  function follow(href) {
-    setMenuOpen(false);
-    const [, fragment] = href.split("#");
-    setHash(fragment ? `#${fragment}` : "");
-  }
+  const accountLabel = signedIn ? text.account.title : text.loginNav;
 
   function closeOnEscape(event) {
     if (event.key === "Escape" && menuOpen) {
@@ -41,9 +24,9 @@ export default function Navbar({ text, language, theme, signedIn, onLanguageChan
   }
 
   return (
-    <header id="top" className="site-header" data-account-page={pathname === "/account"} onKeyDown={closeOnEscape}>
+    <header id="top" className="site-header" data-account-page={pathname === "/account" && !signedIn} onKeyDown={closeOnEscape}>
       <nav className="wrap nav-layout" aria-label={text.navigation}>
-        <Link className="brand" href="/" onClick={() => follow("/")}>
+        <Link className="brand" href="/" onClick={() => setMenuOpen(false)}>
           <Image className="brand-logo" src="/images/kg-emblem.webp" alt="" width={40} height={40} unoptimized />
           <span className="brand-text">
             <strong>{text.brand}</strong>
@@ -75,17 +58,19 @@ export default function Navbar({ text, language, theme, signedIn, onLanguageChan
           </button>
         </div>
         <ul id="primary-links" className="nav-links" data-open={menuOpen}>
-          {links.map(([href, label]) => {
-            const active = href === "/" ? pathname === "/" && hash !== "#about"
-              : href === "/#about" ? pathname === "/" && hash === "#about" : href === pathname;
-            return (
-              <li key={href}>
-                <Link href={href} aria-current={active ? (href.includes("#") ? "location" : "page") : undefined} onClick={() => follow(href)}>
+          {links.map(([href, label]) => (
+            <li key={label}>
+              {href ? (
+                <Link href={href} aria-current={href === pathname ? "page" : undefined} onClick={() => setMenuOpen(false)}>
                   {label}
                 </Link>
-              </li>
-            );
-          })}
+              ) : (
+                <span className="nav-unavailable" role="link" aria-disabled="true" title={text.navComingSoon}>
+                  {label}
+                </span>
+              )}
+            </li>
+          ))}
           <li className="nav-account-mobile">
             <Link className="nav-account" href="/account" onClick={() => setMenuOpen(false)}>
               {accountLabel}
