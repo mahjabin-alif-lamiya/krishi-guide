@@ -13,6 +13,7 @@ const reply = (data, status = 200) => NextResponse.json(data, {
 
 const tokenFrom = (request) => request.cookies.get(cookieName)?.value;
 const publicAccount = async ({ _id, id, name, email }) => ({
+  id: String(_id ?? id),
   name,
   email,
   googleLinked: await hasGoogleAccount(_id ?? id),

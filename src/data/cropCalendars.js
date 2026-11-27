@@ -12,4 +12,10 @@ function findCropCalendars(region, season) {
   return calendars.filter((calendar) => calendar.region === region && calendar.season === season);
 }
 
-module.exports = { findCropCalendars };
+function findCalendarsForPrediction(crop) {
+  // The model and the calendar use different identifiers for mung bean.
+  const calendarCrop = crop === "mungbean" ? "mung" : crop;
+  return calendars.filter((calendar) => calendar.crop === calendarCrop);
+}
+
+module.exports = { findCropCalendars, findCalendarsForPrediction };

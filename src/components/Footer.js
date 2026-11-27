@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function Footer({ text }) {
+export default function Footer({ text, workspace = false }) {
   const explore = [
     ["/", text.home],
     ["/#how", text.steps.title],
@@ -11,16 +11,14 @@ export default function Footer({ text }) {
     ["/#advisor", text.navAdvisor],
     ["/#detect", text.navDetect],
     ["/#guide", text.navGuide],
-    ["/#assistant", text.navAssistant],
+    ["/assistant", text.navAssistant],
     ["/#weather", text.sections.weather.kicker],
   ];
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer">
-      <span className="footer-glow footer-glow-a" aria-hidden="true" />
-      <span className="footer-glow footer-glow-b" aria-hidden="true" />
-
+    <footer className={`site-footer${workspace ? " workspace-site-footer" : ""}`}>
+      {workspace && <div className="workspace-footer-rail" aria-hidden="true" />}
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <Link className="footer-logo" href="/">
@@ -28,7 +26,6 @@ export default function Footer({ text }) {
             <strong>{text.brand}</strong>
           </Link>
           <p>{text.footerTagline}</p>
-          <Link className="footer-cta" href="/account">{text.loginNav}</Link>
         </div>
 
         <nav className="footer-column" aria-label={text.footerExplore}>
@@ -53,7 +50,6 @@ export default function Footer({ text }) {
       <div className="footer-bottom">
         <div className="wrap footer-bottom-inner">
           <p>© {year} {text.brand}. {text.footerRights}.</p>
-          <a className="footer-top" href="#top">{text.back} <span aria-hidden="true">↑</span></a>
         </div>
       </div>
     </footer>

@@ -10,12 +10,12 @@ export default function Navbar({ text, language, theme, signedIn, onLanguageChan
   const menuButton = useRef(null);
   const links = [
     ["/", text.home],
-    [null, text.cropAdvisorNav],
-    [null, text.cropDetectionNav],
-    ["/crops", text.cultivationGuideNav],
-    [null, text.aiAssistantNav],
+    ["/crop-advisor", text.cropAdvisorNav],
+    ["/crop-detection", text.cropDetectionNav],
+    ["/cultivation-guide", text.cultivationGuideNav],
+    ["/assistant", text.aiAssistantNav],
   ];
-  const accountLabel = signedIn ? text.account.title : text.loginNav;
+  const accountLabel = signedIn ? text.dashboardNav : text.loginNav;
 
   function closeOnEscape(event) {
     if (event.key === "Escape" && menuOpen) {
@@ -42,7 +42,7 @@ export default function Navbar({ text, language, theme, signedIn, onLanguageChan
             onLanguageChange={onLanguageChange}
             onThemeChange={onThemeChange}
           />
-          <Link className="nav-account nav-account-desktop" href="/account">
+          <Link className="nav-account nav-account-desktop" href={signedIn ? "/dashboard" : "/account"}>
             {accountLabel}
           </Link>
           <button
@@ -72,7 +72,7 @@ export default function Navbar({ text, language, theme, signedIn, onLanguageChan
             </li>
           ))}
           <li className="nav-account-mobile">
-            <Link className="nav-account" href="/account" onClick={() => setMenuOpen(false)}>
+            <Link className="nav-account" href={signedIn ? "/dashboard" : "/account"} onClick={() => setMenuOpen(false)}>
               {accountLabel}
             </Link>
           </li>

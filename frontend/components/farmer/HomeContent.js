@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useContext } from "react";
 import {
@@ -18,11 +19,11 @@ import {
 import { SiteCopy } from "../layout/SiteShell";
 
 const showcases = [
-  { key: "advisor", href: "/crop-advisor", icon: Sprout, tint: "mint" },
-  { key: "detect", href: "/crop-detection", icon: Camera, tint: "sky" },
-  { key: "guide", href: "/cultivation-guide", icon: BookOpen, tint: "amber" },
-  { key: "assistant", href: "/assistant", icon: Bot, tint: "violet" },
-  { key: "weather", href: "/weather", icon: CloudSun, tint: "cyan" },
+  { key: "advisor", href: "/crop-advisor", icon: Sprout, illustration: "/images/crop-advisor-farmer.webp" },
+  { key: "detect", href: "/crop-detection", icon: Camera, illustration: "/images/crop-detection-farmer.png" },
+  { key: "guide", href: "/cultivation-guide", icon: BookOpen, illustration: "/images/cultivation-guide-planting.webp" },
+  { key: "assistant", href: "/assistant", icon: Bot, illustration: "/images/ai-assistant-farmer.png" },
+  { key: "weather", href: "/weather", icon: CloudSun, illustration: "/images/weather-farmer.png" },
 ];
 
 const stepIcons = [Search, Sprout, ListChecks, CloudSun];
@@ -35,8 +36,9 @@ export default function HomeContent() {
     <div>
       <section className="photo-hero" aria-labelledby="hero-title">
         <div className="wrap photo-hero-inner">
-          <p className="hero-eyebrow">{text.hero.eyebrow}</p>
-          <h1 id="hero-title">{text.hero.title}</h1>
+          <h1 id="hero-title">
+            {text.hero.title[0]} <span>{text.hero.title[1]}</span>
+          </h1>
           <p className="hero-lead">{text.hero.intro}</p>
           <div className="hero-actions">
             <Link className="button button-light" href="/crop-advisor">
@@ -44,12 +46,6 @@ export default function HomeContent() {
             </Link>
             <a className="button button-ghost" href="#how">{text.hero.secondary}</a>
           </div>
-          <p className="hero-note">{text.hero.note}</p>
-          <ul className="hero-chips">
-            {text.hero.chips.map((chip) => (
-              <li key={chip}>{chip}</li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -58,14 +54,14 @@ export default function HomeContent() {
         const Glyph = item.icon;
         return (
           <section
-            className={`showcase${index % 2 === 1 ? " showcase-flip" : ""}`}
+            className={`showcase${item.illustration ? " showcase-illustrated" : ""}${index % 2 === 1 ? " showcase-flip" : ""}`}
             id={item.key}
             key={item.key}
             aria-labelledby={`${item.key}-title`}
           >
             <div className="wrap showcase-grid">
               <div className="showcase-copy">
-                <p className="showcase-kicker">{copy.kicker}</p>
+                <p className="showcase-kicker">{item.illustration && <Glyph size={16} aria-hidden="true" />}{copy.kicker}</p>
                 <h2 id={`${item.key}-title`}>{copy.title}</h2>
                 <p className="showcase-body">{copy.body}</p>
                 <ul className="showcase-points">
@@ -82,13 +78,18 @@ export default function HomeContent() {
                     {copy.note}
                   </p>
                 )}
-                <Link className="primary-button" href={item.href}>
+                {item.href ? <Link className="primary-button" href={item.href}>
                   {copy.action} <ArrowRight aria-hidden="true" size={18} />
-                </Link>
+                </Link> : <p>{text.navComingSoon}</p>}
               </div>
-              <div className={`showcase-visual tint-${item.tint}`} aria-hidden="true">
-                <Glyph size={110} strokeWidth={1.4} />
-              </div>
+              {item.illustration ? (
+                <Image className="showcase-art" src={item.illustration} alt=""
+                  width={960} height={768} unoptimized />
+              ) : (
+                <div className={`showcase-visual tint-${item.tint}`} aria-hidden="true">
+                  <Glyph size={110} strokeWidth={1.4} />
+                </div>
+              )}
             </div>
           </section>
         );

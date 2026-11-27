@@ -26,3 +26,13 @@ service-account*.json
 *.log
 .DS_Store
 Thumbs.db
+
+# Local ML datasets and training artifacts
+ml/datasets/raw/
+ml/datasets/processed/
+**/__pycache__/
+*.pyc
+ml/**/*.zip
+ml/**/*.joblib
+!ml/crop_recommendation/models/crop_recommendation_rf.joblib
+!ml/crop_detection/models/crop_detection.joblib
