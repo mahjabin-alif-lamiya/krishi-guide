@@ -39,9 +39,16 @@ The landing page, lint, and production build run without credentials. When confi
 | Variable | Purpose |
 | --- | --- |
 | `MONGODB_URI` | Connection string required when the server-side connection helper is called |
-| `JWT_SECRET` | Signing secret reserved for the planned session implementation |
+| `BETTER_AUTH_URL` | App origin, such as `http://localhost:3000` for local development |
+| `BETTER_AUTH_SECRET` | Private random secret of at least 32 characters |
+| `GOOGLE_CLIENT_ID` | Google OAuth web application client ID |
+| `GOOGLE_CLIENT_SECRET` | Private Google OAuth client secret |
 | `GEMINI_API_KEY` | API key reserved for the planned assistant |
 | `GEMINI_MODEL` | Model identifier reserved for the planned assistant |
+
+Generate a local Better Auth secret with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. In Google Cloud Console, create a Web application client and add `http://localhost:3000/api/auth/callback/google` to its authorized redirect URIs. Use the deployed app origin for production and register its corresponding callback URI. Restart the app after saving the settings.
+
+Existing users can sign in with their existing password to keep access to their farms, then link Google from the account page using the same email address.
 
 ## Development commands
 

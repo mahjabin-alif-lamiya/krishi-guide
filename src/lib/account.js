@@ -4,6 +4,8 @@ import User from "../models/User";
 import Session from "../models/Session";
 import AccountAttempt from "../models/AccountAttempt";
 import { connectToDatabase } from "./db";
+import { getSessionCookie } from "better-auth/cookies";
+import { authIsConfigured, getAuth } from "./better-auth";
 
 export const cookieName = "krishi-session";
 const sessionAge = 7 * 24 * 60 * 60;
@@ -36,6 +38,15 @@ export async function getAccount(token) {
   await connectToDatabase();
   const session = await Session.findOne({ _id: digest(token), expiresAt: { $gt: new Date() } });
   return session ? User.findById(session.userId).select("name email role") : null;
+}
+
+export async function getRequestAccount(request) {
+  if (authIsConfigured() && getSessionCookie(request)) {
+    const auth = await getAuth();
+    const session = await auth.api.getSession({ headers: request.headers });
+    return session ? User.findById(session.user.id).select("name email role") : null;
+  }
+  return getAccount(request.cookies.get(cookieName)?.value);
 }
 
 export async function allowAccountAttempt(action, email, ip) {

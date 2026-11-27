@@ -1,18 +1,17 @@
 import { NextResponse } from "next/server";
 import Farm from "../../../models/Farm";
-import { cookieName, getAccount } from "../../../lib/account";
+import { getRequestAccount } from "../../../lib/account";
 
 const reply = (data, status = 200) => NextResponse.json(data, {
   status,
   headers: { "Cache-Control": "no-store" },
 });
 
-const accountFor = (request) => getAccount(request.cookies.get(cookieName)?.value);
 const publicFarm = ({ _id, name, district, areaAcres }) => ({ id: _id.toString(), name, district, areaAcres });
 
 export async function GET(request) {
   try {
-    const account = await accountFor(request);
+    const account = await getRequestAccount(request);
     if (!account) return reply({ code: "signIn" }, 401);
     const farms = await Farm.find({ userId: account._id }).sort({ createdAt: -1, _id: -1 });
     return reply({ farms: farms.map(publicFarm) });
@@ -38,7 +37,7 @@ export async function POST(request) {
   }
 
   try {
-    const account = await accountFor(request);
+    const account = await getRequestAccount(request);
     if (!account) return reply({ code: "signIn" }, 401);
     const filter = { _id: id, userId: account._id };
 

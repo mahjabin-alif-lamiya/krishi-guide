@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import Farm from "../../../models/Farm";
-import { cookieName, getAccount } from "../../../lib/account";
+import { getRequestAccount } from "../../../lib/account";
 import { canChangeStatus } from "../../../lib/planner";
 
 const reply = (data, status = 200) => NextResponse.json(data, {
@@ -8,7 +8,6 @@ const reply = (data, status = 200) => NextResponse.json(data, {
   headers: { "Cache-Control": "no-store" },
 });
 const objectId = (value) => typeof value === "string" && /^[a-f0-9]{24}$/.test(value);
-const accountFor = (request) => getAccount(request.cookies.get(cookieName)?.value);
 
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -18,7 +17,7 @@ function validDate(value) {
 
 export async function GET(request) {
   try {
-    const account = await accountFor(request);
+    const account = await getRequestAccount(request);
     if (!account) return reply({ code: "signIn" }, 401);
     const farmId = request.nextUrl.searchParams.get("farm");
     if (!objectId(farmId)) return reply({ code: "invalid" }, 400);
@@ -42,7 +41,7 @@ export async function POST(request) {
   }
 
   try {
-    const account = await accountFor(request);
+    const account = await getRequestAccount(request);
     if (!account) return reply({ code: "signIn" }, 401);
     const owner = { _id: farmId, userId: account._id };
 

@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import User from "../../../models/User";
 import { connectToDatabase } from "../../../lib/db";
-import { allowAccountAttempt, cookieName, cookieOptions, createSession, getAccount, revokeSession } from "../../../lib/account";
+import { allowAccountAttempt, cookieName, cookieOptions, createSession, getRequestAccount, revokeSession } from "../../../lib/account";
+import { authIsConfigured, getAuth, hasGoogleAccount, migratePassword } from "../../../lib/better-auth";
+import { getSessionCookie } from "better-auth/cookies";
 import { hashPassword, verifyPassword } from "../../../lib/password";
 
 const reply = (data, status = 200) => NextResponse.json(data, {
@@ -10,12 +12,51 @@ const reply = (data, status = 200) => NextResponse.json(data, {
 });
 
 const tokenFrom = (request) => request.cookies.get(cookieName)?.value;
-const publicAccount = ({ name, email }) => ({ name, email });
+const publicAccount = async ({ _id, id, name, email }) => ({
+  name,
+  email,
+  googleLinked: await hasGoogleAccount(_id ?? id),
+});
+
+function forwardCookies(target, source) {
+  for (const cookie of source.headers.getSetCookie()) target.headers.append("Set-Cookie", cookie);
+  return target;
+}
+
+async function authenticate(request, { register, name, email, password }) {
+  const auth = await getAuth();
+  const options = { headers: request.headers, body: { email, password }, asResponse: true };
+  let result = register
+    ? await auth.api.signUpEmail({ ...options, body: { ...options.body, name } })
+    : await auth.api.signInEmail(options);
+
+  if (!register && result.status === 401 && await migratePassword(email, password)) {
+    result = await auth.api.signInEmail(options);
+  }
+
+  const data = await result.json();
+  if (!result.ok) {
+    if (result.status === 429) return reply({ code: "limited" }, 429);
+    if (register && (result.status === 409 || data.code?.startsWith("USER_ALREADY_EXISTS"))) {
+      return reply({ code: "exists" }, 409);
+    }
+    if (result.status === 401) return reply({ code: "credentials" }, 401);
+    if (result.status < 500) return reply({ code: "invalid" }, 400);
+    return reply({ code: "unavailable" }, 503);
+  }
+
+  const response = reply({ account: await publicAccount(data.user) }, register ? 201 : 200);
+  if (tokenFrom(request)) {
+    await revokeSession(tokenFrom(request));
+    response.cookies.set(cookieName, "", { ...cookieOptions, maxAge: 0 });
+  }
+  return forwardCookies(response, result);
+}
 
 export async function GET(request) {
   try {
-    const account = await getAccount(tokenFrom(request));
-    return reply({ account: account ? publicAccount(account) : null });
+    const account = await getRequestAccount(request);
+    return reply({ account: account ? await publicAccount(account) : null });
   } catch (error) {
     console.error("Could not load account", error.name);
     return reply({ code: "unavailable" }, 503);
@@ -36,6 +77,12 @@ export async function POST(request) {
       }
       const response = reply({ account: null });
       response.cookies.set(cookieName, "", { ...cookieOptions, maxAge: 0 });
+      if (authIsConfigured() && getSessionCookie(request)) {
+        const auth = await getAuth();
+        const result = await auth.api.signOut({ headers: request.headers, asResponse: true });
+        if (!result.ok) return reply({ code: "unavailable" }, 503);
+        return forwardCookies(response, result);
+      }
       return response;
     }
 
@@ -55,6 +102,8 @@ export async function POST(request) {
     const ip = request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
     if (!await allowAccountAttempt(action, email, ip)) return reply({ code: "limited" }, 429);
 
+    if (authIsConfigured()) return await authenticate(request, { register, name, email, password });
+
     let account;
     if (register) {
       await User.init();
@@ -66,7 +115,7 @@ export async function POST(request) {
     }
 
     const { token, expiresAt } = await createSession(account._id, tokenFrom(request));
-    const response = reply({ account: publicAccount(account) }, register ? 201 : 200);
+    const response = reply({ account: await publicAccount(account) }, register ? 201 : 200);
     response.cookies.set(cookieName, token, { ...cookieOptions, expires: expiresAt });
     return response;
   } catch (error) {
