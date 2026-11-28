@@ -231,9 +231,9 @@ export default function CropDetection() {
                     <span>{cropDetection.limit}</span>
                   </p>
                   <div className="advisor-actions">
-                    <Link className="control" href={cropPlanLink("/cultivation-guide", crop)}>
+                    <a className="control" href={cropPlanLink("/cultivation-guide", crop)}>
                       {cultivationGuideNav}
-                    </Link>
+                    </a>
                     <Link className="control" href={cropPlanLink("/farms", crop)}>
                       <Sprout size={16} aria-hidden="true" />
                       <span>{advisor.startPlan}</span>

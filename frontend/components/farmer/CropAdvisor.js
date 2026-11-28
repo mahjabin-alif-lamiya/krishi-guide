@@ -228,9 +228,9 @@ const GuidanceResultPanel = memo(function GuidanceResultPanel({
       </div>
 
       <div className="advisor-actions">
-        <Link className="control" href={cropPlanLink("/cultivation-guide", planCropId)}>
+        <a className="control" href={cropPlanLink("/cultivation-guide", planCropId)}>
           {cultivationGuideNav}
-        </Link>
+        </a>
         <button
           type="button"
           className="primary-button advisor-ask-btn"
@@ -325,9 +325,9 @@ const MlResultPanel = memo(function MlResultPanel({
       </div>
 
       <div className="advisor-actions">
-        <Link className="control" href={cropPlanLink("/cultivation-guide", prediction.crop)}>
+        <a className="control" href={cropPlanLink("/cultivation-guide", prediction.crop)}>
           {cultivationGuideNav}
-        </Link>
+        </a>
         <button
           type="button"
           className="primary-button advisor-ask-btn"
@@ -751,7 +751,7 @@ export default function CropAdvisor() {
               )}
               <p className="mt-2">
                 {advisor.fallback}{" "}
-                <Link className="underline" href="/cultivation-guide">{cultivationGuideNav}</Link>
+                <a className="underline" href="/cultivation-guide">{cultivationGuideNav}</a>
               </p>
             </div>
           )}
@@ -818,7 +818,7 @@ export default function CropAdvisor() {
               {mlError && (
                 <div className="advisor-result" role="alert">
                   <p>{advisor.errors[mlError.code] ?? advisor.errors.prediction_unavailable}</p>
-                  <p>{advisor.fallback} <Link className="underline" href="/cultivation-guide">{cultivationGuideNav}</Link></p>
+                  <p>{advisor.fallback} <a className="underline" href="/cultivation-guide">{cultivationGuideNav}</a></p>
                 </div>
               )}
 

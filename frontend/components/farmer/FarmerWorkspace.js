@@ -64,9 +64,15 @@ function FarmerSidebar() {
       </div>
       <nav className="farmer-sidebar-nav" aria-label={text.dashboardNav}>
         {links.map(([href, label, Icon]) => (
-          <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>
-            <Icon size={19} aria-hidden="true" /><span>{label}</span>
-          </Link>
+          href === "/cultivation-guide" ? (
+            <a key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>
+              <Icon size={19} aria-hidden="true" /><span>{label}</span>
+            </a>
+          ) : (
+            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>
+              <Icon size={19} aria-hidden="true" /><span>{label}</span>
+            </Link>
+          )
         ))}
       </nav>
       <div className="farmer-sidebar-user">

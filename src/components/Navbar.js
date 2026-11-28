@@ -61,9 +61,15 @@ export default function Navbar({ text, language, theme, signedIn, onLanguageChan
           {links.map(([href, label]) => (
             <li key={label}>
               {href ? (
-                <Link href={href} aria-current={href === pathname ? "page" : undefined} onClick={() => setMenuOpen(false)}>
-                  {label}
-                </Link>
+                href === "/cultivation-guide" ? (
+                  <a href={href} aria-current={href === pathname ? "page" : undefined} onClick={() => setMenuOpen(false)}>
+                    {label}
+                  </a>
+                ) : (
+                  <Link href={href} aria-current={href === pathname ? "page" : undefined} onClick={() => setMenuOpen(false)}>
+                    {label}
+                  </Link>
+                )
               ) : (
                 <span className="nav-unavailable" role="link" aria-disabled="true" title={text.navComingSoon}>
                   {label}

@@ -37,7 +37,6 @@ export default function FarmList({ crop }) {
     window.addEventListener("offline", readOfflineOwner);
     window.addEventListener("online", readOfflineOwner);
     window.addEventListener("storage", readOfflineOwner);
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/farm-offline.js").catch(() => {});
     return () => {
       window.removeEventListener("offline", readOfflineOwner);
       window.removeEventListener("online", readOfflineOwner);

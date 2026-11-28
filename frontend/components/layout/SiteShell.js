@@ -24,6 +24,10 @@ export default function SiteShell({ children }) {
   useEffect(() => {
     const controller = new AbortController();
 
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/farm-offline.js").catch(() => {});
+    }
+
     async function loadAccount() {
       try {
         const response = await fetch("/api/account", {

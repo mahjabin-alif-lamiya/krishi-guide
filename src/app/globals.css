@@ -2546,7 +2546,7 @@ h1 {
 
 /* ============ Signed-in farmer workspace and dashboard ============ */
 
-.farmer-workspace { display: grid; grid-template-columns: 17rem minmax(0, 1fr); flex: 1; min-width: 0; align-items: stretch; }
+.farmer-workspace { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); flex: 1; min-width: 0; align-items: stretch; }
 .farmer-workspace > main { min-width: 0; }
 .farmer-sidebar { position: sticky; top: 4rem; display: flex; height: calc(100dvh - 4rem); min-height: 0; flex-direction: column; align-self: start; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(200,225,205,.4) transparent; padding: 1rem .8rem; background: #0d3d2b; color: #eff8f0; }
 .farmer-sidebar::-webkit-scrollbar { width: .3rem; }
@@ -2561,14 +2561,14 @@ h1 {
 .farmer-sidebar-nav a:hover { background: rgba(255,255,255,.09); color: #fff; }
 .farmer-sidebar-nav a[aria-current="page"] { background: #f4faf4; color: #0d573a; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
 .farmer-sidebar-nav a svg { flex: none; }
-.farmer-sidebar-user { display: flex; align-items: center; gap: .5rem; margin-top: auto; padding: .8rem .25rem .15rem; border-top: 1px solid rgba(255,255,255,.13); }
+.farmer-sidebar-user { display: grid; gap: .55rem; margin-top: auto; padding: .8rem .25rem .15rem; border-top: 1px solid rgba(255,255,255,.13); }
 .farmer-sidebar-profile { display: flex; min-width: 0; flex: 1; align-items: center; gap: .55rem; padding: .5rem .55rem; border: 1px solid rgba(255,255,255,.08); border-radius: .85rem; background: rgba(255,255,255,.055); }
 .farmer-sidebar-avatar { display: grid; width: 2.55rem; height: 2.55rem; place-items: center; flex: none; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: #15563c; color: #fff; font-weight: 750; }
 .farmer-sidebar-profile > span:last-child { display: grid; min-width: 0; }
 .farmer-sidebar-profile strong, .farmer-sidebar-profile small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .farmer-sidebar-profile strong { font-size: .88rem; }
 .farmer-sidebar-profile small { color: #a8c4b1; font-size: .73rem; }
-.farmer-sidebar-signout { display: flex; min-height: 2.55rem; flex: none; align-items: center; gap: .4rem; padding-inline: .55rem; border: 1px solid rgba(255,255,255,.12); border-radius: .75rem; color: #d1e2d7; font-size: .76rem; font-weight: 600; text-align: left; white-space: nowrap; }
+.farmer-sidebar-signout { display: flex; width: 100%; min-height: 2.55rem; align-items: center; gap: .55rem; padding: .55rem .7rem; border: 1px solid rgba(255,255,255,.12); border-radius: .75rem; color: #d1e2d7; font-size: .82rem; font-weight: 600; text-align: left; white-space: nowrap; }
 .farmer-sidebar-signout:hover { border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.09); color: #fff; }
 .farmer-sidebar-signout:disabled { opacity: .6; }
 
@@ -2650,7 +2650,7 @@ h1 {
   .farmer-sidebar-toggle { display: grid; }
   .farmer-sidebar-nav, .farmer-sidebar-user { display: none; }
   .farmer-sidebar[data-open="true"] .farmer-sidebar-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: .6rem; }
-  .farmer-sidebar[data-open="true"] .farmer-sidebar-user { display: flex; margin-top: .3rem; }
+  .farmer-sidebar[data-open="true"] .farmer-sidebar-user { display: grid; margin-top: .3rem; }
   .farmer-sidebar-nav a { min-height: 2.65rem; font-size: .84rem; }
 }
 
