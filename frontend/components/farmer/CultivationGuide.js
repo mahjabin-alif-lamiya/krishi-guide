@@ -45,14 +45,11 @@ export default function CultivationGuide({ crop }) {
             {guide.steps.map((step, index) => {
               const Glyph = stepIcons[index] ?? ListChecks;
               return (
-                <li className="guide-step" key={step.title} data-step={index + 1}>
+                <li className="guide-step" key={step.title}>
                   <div className="guide-step-head">
                     <span className={`guide-step-icon tint-${stepTints[index] ?? "mint"}`}>
                       <Glyph aria-hidden="true" size={22} />
                     </span>
-                    <p className="guide-step-count">
-                      {index + 1} / {guide.steps.length}
-                    </p>
                   </div>
                   <h3>{step.title}</h3>
                   <p>{step.body}</p>
