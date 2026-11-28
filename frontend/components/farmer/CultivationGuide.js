@@ -7,8 +7,9 @@ import {
   CalendarDays,
   Droplets,
   Info,
-  Leaf,
   ListChecks,
+  Rows3,
+  SprayCan,
   ShoppingBasket,
   Sprout,
   Tractor,
@@ -17,8 +18,8 @@ import {
 import { SiteCopy } from "../layout/SiteShell";
 import { cropPlanLink, planCropName } from "../../../src/lib/cropPlan";
 
-const stepIcons = [Tractor, Sprout, Wheat, Droplets, Leaf, ShoppingBasket];
-const stepTints = ["mint", "amber", "sky", "cyan", "violet", "rose"];
+const stepIcons = [Tractor, Wheat, Rows3, Droplets, SprayCan, ShoppingBasket];
+const stepTints = ["amber", "mint", "sky", "cyan", "violet", "rose"];
 
 export default function CultivationGuide({ crop }) {
   const { guide, advisor } = useContext(SiteCopy);

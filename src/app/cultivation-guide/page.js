@@ -2,8 +2,8 @@ import CultivationGuide from "../../../frontend/components/farmer/CultivationGui
 import { readPlanCrop } from "../../lib/cropPlan";
 
 export const metadata = {
-  title: "Krishi Guide",
-  description: "ধাপে ধাপে ফসল চাষের নিয়ম — জমি প্রস্তুতি থেকে তোলাই পর্যন্ত সহজ বাংলায়।",
+  title: "চাষের পদ্ধতি | কৃষি গাইড",
+  description: "জমি তৈরি থেকে ফসল তোলা পর্যন্ত চাষের সহজ নিয়ম।",
 };
 
 export default async function CultivationGuidePage({ searchParams }) {

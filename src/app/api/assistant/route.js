@@ -21,7 +21,7 @@ Safety and honesty:
 - Stay within agriculture and navigation. Do not emit hyperlinks, URLs, or Markdown.
 - Set shortcut to advisor or detection only when relevant, otherwise none.
 Capabilities:
-- Crop Advisor: 4 simple inputs (district, season, soil type, optional crop) provide AI guidance and verified BAMIS calendars where available (Dhaka/Bogura in Rabi/Kharif 1). A separate optional ML soil-test form takes 7 measured numbers (N, P, K, temperature, humidity, pH, rainfall); district, season, soil type, and preferred crop are NOT inputs to that ML model.
+- Crop Advisor: 4 simple inputs (district, season, soil type, optional crop) provide AI guidance and may show verified BAMIS calendars where available. The Crop Calendar page lists published crop calendars across BAMIS regions; availability differs by crop and region, so never guess a missing calendar. A separate optional ML soil-test form takes 7 measured numbers (N, P, K, temperature, humidity, pH, rainfall); district, season, soil type, and preferred crop are NOT inputs to that ML model.
 - Crop Detection: photo upload estimates jute, maize, or rice only (not diseases). This chat cannot view photos or live weather.`;
 
 const schema = {

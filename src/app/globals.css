@@ -2076,6 +2076,13 @@ h1 {
   color: var(--accent);
 }
 
+.guide-step-icon.tint-mint { color: #267a43; border-color: #b8dfc3; }
+.guide-step-icon.tint-amber { color: #9a6409; border-color: #efd39a; }
+.guide-step-icon.tint-sky { color: #286da4; border-color: #c3dff4; }
+.guide-step-icon.tint-cyan { color: #087b83; border-color: #b8e5e6; }
+.guide-step-icon.tint-violet { color: #6e54a5; border-color: #d6c8f1; }
+.guide-step-icon.tint-rose { color: #ad4c5c; border-color: #efc5cd; }
+
 .guide-step h3 {
   margin-top: 1.05rem;
   font-size: 1.14rem;
@@ -2474,6 +2481,9 @@ h1 {
 .crop-calendar-help li span { display: grid; width: 1.25rem; height: 1.25rem; flex: none; place-items: center; margin-top: .05rem; border-radius: 50%; background: var(--sage); color: var(--accent); font-size: .76rem; font-weight: 800; }
 .crop-calendar-help-note { margin-top: 1.05rem; padding: .75rem .8rem; border-left: 3px solid var(--amber); border-radius: .2rem .65rem .65rem .2rem; background: color-mix(in srgb, var(--amber) 10%, var(--surface)); color: var(--muted); font-size: .78rem; line-height: 1.65; }
 .crop-calendar-results { margin-top: 1rem; }
+.crop-calendar-results-heading { display: flex; align-items: center; gap: .55rem; margin-bottom: .65rem; color: var(--ink); }
+.crop-calendar-results-heading h2 { font-size: 1rem; font-weight: 650; line-height: 1.4; }
+.crop-calendar-results-heading span { display: grid; min-width: 1.65rem; height: 1.65rem; place-items: center; padding-inline: .35rem; border-radius: 999px; background: var(--sage); color: var(--accent); font-size: .75rem; font-weight: 750; }
 .crop-calendar-results > p { padding: .9rem 1rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--surface); color: var(--muted); line-height: 1.55; }
 .crop-calendar-results .service-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: 0; }
 .crop-calendar-results .service-card h2 { font-size: 1.03rem; font-weight: 640; line-height: 1.4; }
@@ -2488,6 +2498,30 @@ h1 {
   .crop-calendar-header h1 { font-size: 1.65rem; }
   .crop-calendar-form { grid-template-columns: 1fr; }
   .crop-calendar-form .primary-button { grid-column: auto; width: 100%; justify-content: center; }
+}
+
+/* Signed-in calendar sits beside the farm navigation, so keep its guidance
+   compact and let the schedule form use the full content width. */
+.farmer-workspace .crop-calendar-layout { grid-template-columns: minmax(0, 1fr); }
+.farmer-workspace .crop-calendar-form { grid-template-columns: 1fr; }
+.farmer-workspace .crop-calendar-form .primary-button { grid-column: auto; width: fit-content; }
+.farmer-workspace .crop-calendar-help { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: .9rem; border-radius: .9rem; background: var(--surface); box-shadow: none; }
+.farmer-workspace .crop-calendar-help-icon { grid-column: 1; grid-row: 1 / span 3; }
+.farmer-workspace .crop-calendar-help-label,
+.farmer-workspace .crop-calendar-help h2,
+.farmer-workspace .crop-calendar-help-copy { grid-column: 2; }
+.farmer-workspace .crop-calendar-help-label { margin-top: 0; }
+.farmer-workspace .crop-calendar-help h2 { margin-top: .1rem; }
+.farmer-workspace .crop-calendar-help-copy { margin-top: .25rem; }
+.farmer-workspace .crop-calendar-help ul { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 48rem) {
+  .farmer-workspace .crop-calendar-help ul { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 80rem) {
+  .farmer-workspace .crop-calendar-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .farmer-workspace .crop-calendar-form .primary-button { grid-column: 1 / -1; }
 }
 
 :root[data-theme="dark"] .crop-calendar-help { background: linear-gradient(145deg, var(--surface-2), var(--surface) 90%); }
